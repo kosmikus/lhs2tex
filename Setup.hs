@@ -7,7 +7,7 @@
 
 import Distribution.Simple.Setup (CopyDest(..),ConfigFlags(..),BuildFlags(..),
                                   CopyFlags(..),RegisterFlags(..),InstallFlags(..),
-                                  defaultRegisterFlags,fromFlagOrDefault,Flag(..),
+                                  defaultRegisterFlags,fromFlagOrDefault,toFlag,
 #if (MIN_VERSION_Cabal(3,14,0))
                                   CommonSetupFlags(..),
 #endif
@@ -242,11 +242,11 @@ lhs2texPostCopy a cf@(CopyFlags { copyDest = cdf }) pd lbi =
 
 #if (MIN_VERSION_Cabal(3,14,0))
 lhs2texPostInst a (InstallFlags { installPackageDB = db, installCommonFlags = f }) pd lbi =
-    do  lhs2texPostCopy a (defaultCopyFlags { copyDest = Flag NoCopyDest, copyCommonFlags = f }) pd lbi
+    do  lhs2texPostCopy a (defaultCopyFlags { copyDest = toFlag NoCopyDest, copyCommonFlags = f }) pd lbi
         lhs2texRegHook pd lbi Nothing (defaultRegisterFlags { regPackageDB = db, registerCommonFlags = f })
 #else
 lhs2texPostInst a (InstallFlags { installPackageDB = db, installVerbosity = v }) pd lbi =
-    do  lhs2texPostCopy a (defaultCopyFlags { copyDest = Flag NoCopyDest, copyVerbosity = v }) pd lbi
+    do  lhs2texPostCopy a (defaultCopyFlags { copyDest = toFlag NoCopyDest, copyVerbosity = v }) pd lbi
         lhs2texRegHook pd lbi Nothing (defaultRegisterFlags { regPackageDB = db, regVerbosity = v })
 #endif
 
