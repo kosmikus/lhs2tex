@@ -3,10 +3,11 @@
 *~
 *.ld
 *.swp
-/src/Version.lhs
+/Paths_lhs2tex.*
 /doc/*.tex
 /doc/*.sty
 /doc/Interactive*.lhs
+/doc/ProgramVersion.lhs
 /doc/Guide2.pdf
 /config.log
 /config.mk
@@ -17,7 +18,6 @@
 *.toc
 *.out
 *.tar.gz
-.setup-*-config
 /lhs2TeX.1
 /lhs2TeX
 /Lhs2TeX

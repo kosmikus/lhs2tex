@@ -37,7 +37,7 @@
 
 %let doc = True
 %include lhs2TeX.fmt
-%include Version.lhs
+%include ProgramVersion.lhs
 
 \newlength{\lwidth}
 \newlength{\cwidth}

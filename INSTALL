@@ -20,6 +20,8 @@ runghc Setup install
 The third step requires write access to the installation location and
 the LaTeX filename database.
 
+This does not install the man page; method (B) does.
+
 =====================================================================
 
 (B) configure/make (might be removed in the future):

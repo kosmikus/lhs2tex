@@ -58,18 +58,19 @@
 >   (o,n,[])                    -> do hSetEncoding stdin  utf8
 >                                     hSetEncoding stdout utf8
 >                                     hSetEncoding stderr utf8
+>                                     sp <- V.searchPath
 >                                     (flags,initdirs,styles)
 >                                        <- foldM (\(s,d,x) (sf,df,ns) -> do s' <- sf s
 >                                                                            return (s',df d,ns ++ x))
->                                                 (state0,[],[]) o
+>                                                 (state0 sp,[],[]) o
 >                                     case reverse styles of
 >                                       []  -> lhs2TeX Poly flags (reverse initdirs) n
 >                                           -- ks, 22.11.2005, changed default style to |Poly|
 >                                       [Help]        -> quitSuccess (usageInfo uheader options)
->                                       [SearchPath]  -> quitSuccess (init . unlines $ V.searchPath)
+>                                       [SearchPath]  -> quitSuccess (init . unlines $ sp)
 >                                       [TeXSearchPath] ->
 >                                         quitSuccess (init . unlines $
->                                           ["\\begin{code}"] ++ V.searchPath ++ ["\\end{code}"])
+>                                           ["\\begin{code}"] ++ sp ++ ["\\end{code}"])
 >                                       [Version]     -> quitSuccess programInfo
 >                                       [Copying]     -> quitSuccess (programInfo ++ "\n\n" ++ copying)
 >                                       [Warranty]    -> quitSuccess (programInfo ++ "\n\n" ++ warranty)
@@ -214,7 +215,8 @@ Compatibility mode option handling.
 
 > cstyle'                       :: Style -> [String] -> IO ()
 > cstyle' s args                =  let (dirs,files') = coptions args
->                                  in  lhs2TeX s state0 dirs files'
+>                                  in  do sp <- V.searchPath
+>                                         lhs2TeX s (state0 sp) dirs files'
 
 > coptions                      :: [String] -> ([Class], [String])
 > coptions                      =  foldr (<<|) ([], [])

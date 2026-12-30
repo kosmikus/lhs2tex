@@ -27,11 +27,14 @@ polytable.sty :
 	$(LN_S) ../polytable/polytable.sty .
 	$(LN_S) ../polytable/lazylist.sty .
 
-RawSearchPath.lhs : ../src/Version.lhs
+RawSearchPath.lhs : ../src/Version.lhs ../Paths_lhs2tex.hs
 	$(LHS2TEX) --texsearchpath > $@
 
 SearchPath.lhs : RawSearchPath.lhs
 	touch $@
+
+ProgramVersion.lhs : ../config.mk
+	printf '%s\n' '\newcommand\ProgramVersion{$(PACKAGE_VERSION)}' > $@
 
 srcdist :
 	$(INSTALL) -m 644 $(SNIPPETSIN) ../$(DISTDIR)/doc
@@ -54,8 +57,8 @@ dontbuildwarning :
 		while $(GREP) -c "Warning.*Rerun" $(<:.tex=.log); \
 			do $(PDFLATEX) $(PDFLATEX_OPTS) $<; done;'; \
 
-Guide2.tex : Guide2.lhs $(SNIPPETSGD)
-	$(LHS2TEX) --poly -P.:..:../src: $< > $@
+Guide2.tex : Guide2.lhs ProgramVersion.lhs $(SNIPPETSGD)
+	$(LHS2TEX) --poly -P.:..: $< > $@
 
 STC.tex : STC.lhs $(SNIPPETSSTC)
 	$(LHS2TEX) --poly $< > $@
@@ -79,5 +82,5 @@ TLL.tex : TLL.lhs $(SNIPPETSTLL)
 
 .PHONY : all srcdist clean
 clean :
-	rm -f $(SNIPPETSGD) $(SNIPPETSSTC) RawSearchPath.lhs
+	rm -f $(SNIPPETSGD) $(SNIPPETSSTC) RawSearchPath.lhs ProgramVersion.lhs
 

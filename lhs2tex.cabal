@@ -23,8 +23,12 @@ description:
   even complex horizontal alignment is preserved. The preprocessor can also
   be invoked in another mode to just extract the Haskell code.
 category:       Development, Language
-build-type:     Custom
+build-type:     Simple
 tested-with:    GHC == 8.4.4, GHC == 8.6.5, GHC == 8.8.3, GHC == 8.10.7, GHC == 9.2.7, GHC == 9.4.5, GHC == 9.6.3, GHC == 9.8.1, GHC == 9.10.3, GHC == 9.12.2
+data-files:             lhs2TeX.fmt
+                        lhs2TeX.sty
+                        Library/*.fmt
+                        doc/Guide2.pdf
 extra-source-files:     AUTHORS
                         INSTALL
                         TODO
@@ -32,15 +36,12 @@ extra-source-files:     AUTHORS
                         doc/*.lhs.in
                         doc/*.fmt
                         doc/Guide2.lhs
-                        doc/Guide2.pdf
                         doc/Makefile
                         doc/lhs2TeXpre
                         Examples/*.lhs
                         Examples/lhs2TeXpre
-                        Library/*.fmt
                         polytable/*.sty
                         polytable/*.pdf
-                        src/Version.lhs.in
                         Testsuite/*.snip
                         Testsuite/*.lhs
                         Testsuite/Makefile
@@ -58,13 +59,6 @@ extra-source-files:     AUTHORS
                         mkinstalldirs
                         install-sh
 extra-doc-files:        CHANGELOG.md
-
-custom-setup
-  setup-depends:        base >= 4.2 && < 5,
-                        Cabal >= 2.2 && < 3.15,
-                        directory >= 1.3 && < 1.4,
-                        process >= 1.6 && < 1.7,
-                        regex-compat >= 0.95.2 && < 0.96
 
 source-repository head
   type:                 git
@@ -85,7 +79,7 @@ executable lhs2TeX
                         filepath >= 1.4 && < 1.6,
                         directory >= 1.3 && < 1.4,
                         process >= 1.6 && < 1.7
-  autogen-modules:      Version
+  autogen-modules:      Paths_lhs2tex
   other-modules:        Auxiliaries
                         Directives
                         Document
@@ -98,6 +92,7 @@ executable lhs2TeX
                         MathPoly
                         NewCode
                         Parser
+                        Paths_lhs2tex
                         State
                         StateT
                         TeXCommands

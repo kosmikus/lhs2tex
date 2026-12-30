@@ -3096,7 +3096,7 @@ LHS2TEX="../lhs2TeX"
 SEP=":"
 
 
-ac_config_files="$ac_config_files config.mk src/Version.lhs lhs2TeX.1 doc/InteractiveHugs.lhs doc/InteractivePre.lhs"
+ac_config_files="$ac_config_files config.mk lhs2TeX.1 doc/InteractiveHugs.lhs doc/InteractivePre.lhs"
 
 cat >confcache <<\_ACEOF
 # This file is a shell script that caches the results of configure
@@ -3801,7 +3801,6 @@ for ac_config_target in $ac_config_targets
 do
   case $ac_config_target in
     "config.mk") CONFIG_FILES="$CONFIG_FILES config.mk" ;;
-    "src/Version.lhs") CONFIG_FILES="$CONFIG_FILES src/Version.lhs" ;;
     "lhs2TeX.1") CONFIG_FILES="$CONFIG_FILES lhs2TeX.1" ;;
     "doc/InteractiveHugs.lhs") CONFIG_FILES="$CONFIG_FILES doc/InteractiveHugs.lhs" ;;
     "doc/InteractivePre.lhs") CONFIG_FILES="$CONFIG_FILES doc/InteractivePre.lhs" ;;

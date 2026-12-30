@@ -1,3 +1,11 @@
+# Unreleased
+
+- Use build-type `Simple` instead of `Custom`. The package no longer limits the
+  version of the Cabal library, and Cabal no longer rebuilds the guide but
+  installs the pre-built one. The man page is only installed by `make install`.
+- The environment variable `lhs2tex_datadir` overrides the directory in which
+  lhs2TeX looks for its library files.
+
 # lhs2tex-1.26 (2025-12-30)
 
 - Support for up to ghc-9.14.1 and cabal-3.14

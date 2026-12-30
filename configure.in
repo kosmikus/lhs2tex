@@ -80,7 +80,7 @@ AC_SUBST(LHS2TEX)
 SEP=":"
 AC_SUBST(SEP)
 
-AC_CONFIG_FILES(config.mk src/Version.lhs lhs2TeX.1 doc/InteractiveHugs.lhs doc/InteractivePre.lhs)
+AC_CONFIG_FILES(config.mk lhs2TeX.1 doc/InteractiveHugs.lhs doc/InteractivePre.lhs)
 AC_OUTPUT
 
 echo "Configuration succesfully completed."
