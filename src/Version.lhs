@@ -1,6 +1,3 @@
-%if doc
-\newcommand\ProgramVersion{@VERSION@}
-%else
 % - - - - - - - - - - - - - - - = - - - - - - - - - - - - - - - - - - - - - - -
 \subsubsection{Program version information}
 % - - - - - - - - - - - - - - - = - - - - - - - - - - - - - - - - - - - - - - -
@@ -9,17 +6,20 @@
 >
 > import FileNameUtils
 > import Data.List
+> import Data.Version             (  showVersion, versionBranch )
 > import System.Info
 >
+> import qualified Paths_lhs2tex as Paths
+>
 > version                       :: String
-> version                       =  "@VERSION@"
+> version                       =  showVersion Paths.version
 > numversion                    :: Int
-> numversion                    =  @NUMVERSION@
+> numversion                    =  sum (zipWith (*) [100,1] (versionBranch Paths.version))
 
 Used internally to distinguish prereleases.
 
 > pre                           :: Int
-> pre                           =  @PRE@
+> pre                           =  1
 
 > isWindows :: Bool
 > isWindows = "win" `isPrefixOf` os || "Win" `isPrefixOf` os
@@ -28,8 +28,14 @@ Used internally to distinguish prereleases.
 \subsubsection{Search path}
 % - - - - - - - - - - - - - - - = - - - - - - - - - - - - - - - - - - - - - - -
 
-> searchPath                    :: [FilePath]
-> searchPath                    =  "." :
+|Paths.getDataDir| is where the library files were installed, unless the
+environment variable |lhs2tex_datadir| says otherwise.
+
+> searchPath                    :: IO [FilePath]
+> searchPath                    =  fmap searchPathWith Paths.getDataDir
+>
+> searchPathWith                :: FilePath -> [FilePath]
+> searchPathWith stydir         =  "." :
 >                                  [  deep (joinPath (env "HOME" : [p ++ x]))
 >                                  |  p <- ["","."]
 >                                  ,  x <- lhs2TeXNames
@@ -47,15 +53,7 @@ Used internally to distinguish prereleases.
 >                                  ]
 >
 > lhs2TeXNames                  :: [FilePath]
-> lhs2TeXNames                  =  ["lhs2tex-@SHORTVERSION@"
+> lhs2TeXNames                  =  ["lhs2tex-" ++ version
 >                                  ,"lhs2tex"
 >                                  ,"lhs2TeX"
 >                                  ]
->
-> stydir                        :: FilePath
-> stydir                        =  replace (replace "@stydir@" "datarootdir" "@datarootdir@") "prefix" "@prefix@"
->   where replace x w y  |  ("$" ++ w) `isPrefixOf` x = y ++ drop (length w + 1) x
->                        |  ("${" ++ w ++ "}") `isPrefixOf` x = y ++ drop (length w + 3) x
->                        |  otherwise = x
-
-%endif

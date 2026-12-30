@@ -8,14 +8,15 @@ psources        := $(main) src/TeXCommands.lhs src/TeXParser.lhs \
 		   src/Directives.lhs src/HsLexer.lhs src/FileNameUtils.lhs \
 		   src/Parser.lhs src/FiniteMap.lhs src/Auxiliaries.lhs \
 		   src/StateT.lhs src/Document.lhs src/Verbatim.lhs src/Value.lhs \
-		   src/License.lhs src/State.lhs
-sources         := $(psources) src/Version.lhs
+		   src/License.lhs src/State.lhs src/Version.lhs
+sources         := $(psources)
 snipssrc        := sorts.snip id.snip cata.snip spec.snip
 snips	        := sorts.tt sorts.math id.math cata.math spec.math
 objects         := $(sources:.lhs=.o)
 sections       	:= $(sources:.lhs=.tex)
 
 MKINSTDIR       := ./mkinstalldirs
+comma           := ,
 
 ###
 ### lhs dependencies (from %include lines)
@@ -101,12 +102,25 @@ endif
 	./lhs2TeX --verb -ilhs2TeX.fmt $< > $@
 
 
+# These two are under version control, because Cabal cannot generate them:
+# commit them along with changes to the .lit files
 lhs2TeX.sty: lhs2TeX.sty.lit lhs2TeX
 	./lhs2TeX --code lhs2TeX.sty.lit > lhs2TeX.sty
 lhs2TeX.fmt: lhs2TeX.fmt.lit lhs2TeX
 	./lhs2TeX --code lhs2TeX.fmt.lit > lhs2TeX.fmt
 
-lhs2TeX : $(sources)
+# Cabal generates this module itself; it must not end up in src, where it would
+# take precedence over Cabal's
+Paths_lhs2tex.hs : config.mk
+	printf '%s\n' \
+	  'module Paths_lhs2tex (version, getDataDir) where' \
+	  'import Data.Version (Version, makeVersion)' \
+	  'version :: Version' \
+	  'version = makeVersion [$(subst .,$(comma),$(PACKAGE_VERSION))]' \
+	  'getDataDir :: IO FilePath' \
+	  'getDataDir = return "$(stydir)"' > $@
+
+lhs2TeX : $(sources) Paths_lhs2tex.hs
 	$(GHC) $(GHCFLAGS) -isrc --make -o lhs2TeX $(main)
 
 doc : bin
@@ -146,31 +160,19 @@ install : bin doc
 	$(INSTALL) -m 644 doc/Guide2.pdf $(DESTDIR)$(docdir)
 	$(MKINSTDIR) $(DESTDIR)$(mandir)/man1
 	$(INSTALL) -m 644 lhs2TeX.1 $(DESTDIR)$(mandir)/man1
-ifeq ($(INSTALL_POLYTABLE),yes)
-# install polytable package
-	$(MKINSTDIR) $(DESTDIR)$(polydir)
-	$(INSTALL) -m 644 polytable/*.sty $(DESTDIR)$(polydir)
-endif
-	# $(MKINSTDIR) $(DESTDIR)$(texdir)
-	# $(INSTALL) -m 644 Library/*.sty $(DESTDIR)$(texdir)
-ifndef DESTDIR
-	$(MKTEXLSR)
-else
-	echo "Please update the TeX filename database."
-endif
 
 srcdist : INSTALL doc
 	if test -d $(DISTDIR); then $(RM) -rf $(DISTDIR); fi
 	$(MKINSTDIR) $(DISTDIR)
 	$(MKINSTDIR) $(DISTDIR)/src
 	$(MKINSTDIR) $(DISTDIR)/doc
-	$(MKINSTDIR) $(DISTDIR)/polytable
 	$(MKINSTDIR) $(DISTDIR)/Testsuite
 	$(MKINSTDIR) $(DISTDIR)/Examples
 	$(MKINSTDIR) $(DISTDIR)/Library
-	$(INSTALL) -m 644 $(psources) src/Version.lhs.in $(DISTDIR)/src
+	$(INSTALL) -m 644 $(psources) $(DISTDIR)/src
 	$(INSTALL) -m 644 $(snipssrc) $(DISTDIR)
 	$(INSTALL) -m 644 Setup.hs lhs2tex.cabal $(DISTDIR)
+	$(INSTALL) -m 644 lhs2TeX.fmt lhs2TeX.sty $(DISTDIR)
 	$(INSTALL) -m 644 lhs2TeX.fmt.lit lhs2TeX.sty.lit $(DISTDIR)
 	$(INSTALL) -m 644 Makefile common.mk config.mk.in $(DISTDIR)
 	$(INSTALL) -m 644 lhs2TeX.1.in $(DISTDIR)
@@ -180,7 +182,6 @@ srcdist : INSTALL doc
 		> $(DISTDIR)/INSTALL
 	chmod 644 $(DISTDIR)/INSTALL
 	cd doc; $(MAKE) srcdist
-	$(INSTALL) -m 644 polytable/*.{sty,pdf} $(DISTDIR)/polytable
 	$(INSTALL) -m 644 Testsuite/*.{lhs,snip} Testsuite/Makefile $(DISTDIR)/Testsuite
 	$(INSTALL) -m 644 Examples/*.lhs $(DISTDIR)/Examples
 	$(INSTALL) -m 755 Examples/lhs2TeXpre $(DISTDIR)/Examples
@@ -194,13 +195,12 @@ bindist: lhs2TeX lhs2TeX.fmt lhs2TeX.sty doc
 	if test -d $(DISTDIR); then $(RM) -rf $(DISTDIR); fi
 	$(MKINSTDIR) $(DISTDIR)
 	$(MKINSTDIR) $(DISTDIR)/doc
-	$(MKINSTDIR) $(DISTDIR)/polytable
 	$(MKINSTDIR) $(DISTDIR)/Testsuite
 	$(MKINSTDIR) $(DISTDIR)/Examples
 	$(MKINSTDIR) $(DISTDIR)/Library
 	$(INSTALL) -m 755 lhs2TeX $(DISTDIR)
 	$(INSTALL) -m 644 lhs2TeX.fmt lhs2TeX.sty $(DISTDIR)
-	$(INSTALL) -m 644 $(psources) Version.lhs.in $(snipssrc) $(DISTDIR)
+	$(INSTALL) -m 644 $(psources) $(snipssrc) $(DISTDIR)
 	$(INSTALL) -m 644 lhs2TeX.fmt.lit lhs2TeX.sty.lit $(DISTDIR)
 	$(INSTALL) -m 644 Makefile common.mk config.mk.in $(DISTDIR)
 	$(INSTALL) -m 644 lhs2TeX.1.in $(DISTDIR)
@@ -210,7 +210,6 @@ bindist: lhs2TeX lhs2TeX.fmt lhs2TeX.sty doc
 		> $(DISTDIR)/INSTALL
 	chmod 644 $(DISTDIR)/INSTALL
 	cd doc; $(MAKE) srcdist
-	$(INSTALL) -m 644 polytable/*.{sty,pdf} $(DISTDIR)/polytable
 	$(INSTALL) -m 644 Testsuite/*.{lhs,snip} Testsuite/Makefile $(DISTDIR)/Testsuite
 	$(INSTALL) -m 644 Examples/*.lhs $(DISTDIR)/Examples
 	$(INSTALL) -m 755 Examples/lhs2TeXpre $(DISTDIR)/Examples
@@ -234,9 +233,8 @@ backup:
 
 clean :
 #	clean
-	$(RM) -f lhs2TeX $(sections) $(snips) $(objects) *.hi *.dvi *.ps
+	$(RM) -f lhs2TeX Paths_lhs2tex.* $(sections) $(snips) $(objects) *.hi *.dvi *.ps
 	-$(RM) -f *.d *.dd *.ld *.ldd
-	$(RM) -f lhs2TeX.sty lhs2TeX.fmt
 	$(RM) -f Lhs2TeX.tex lhs2TeX.sty.tex lhs2TeX.fmt.tex Makefile.tex 
 	cd doc; $(MAKE) clean
 

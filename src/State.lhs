@@ -5,7 +5,6 @@
 > import System.IO
 > import System.Process
 >
-> import Version
 > import TeXCommands
 > import qualified Math
 > import qualified MathPoly as Poly
@@ -47,12 +46,12 @@
 > type Externals    =  FM.FiniteMap Char ProcessInfo
 > type ProcessInfo  =  (Handle, Handle, Handle, ProcessHandle)
 
-Initial state.
+Initial state, given the search path.
 
-> state0                        :: State
-> state0                        =  State { lang       = Haskell,
+> state0                        :: [FilePath] -> State
+> state0 sp                     =  State { lang       = Haskell,
 >                                          verbose    = False,
->                                          searchpath = searchPath,
+>                                          searchpath = sp,
 >                                          lineno     = 0,
 >                                          olineno    = 0,
 >                                          atnewline  = True,

@@ -37,7 +37,7 @@
 
 %let doc = True
 %include lhs2TeX.fmt
-%include Version.lhs
+%include ProgramVersion.lhs
 
 \newlength{\lwidth}
 \newlength{\cwidth}
@@ -346,8 +346,8 @@ package, you can install |lhs2TeX| using Cabal (this requires Cabal
 1.2 or later). Begin by unpacking the archive. Assuming that it has been unpacked
 into directory @/somewhere@, then say
 \input{CabalInstallation}%
-The install step requires write access to the installation location and
-the \LaTeX\ filename database. (Hint: use \texttt{sudo} if necessary.)
+The install step requires write access to the installation location.
+(Hint: use \texttt{sudo} if necessary.)
 
 \subsection{configure/make}
 
@@ -381,22 +381,9 @@ To be able to use ``poly'' style, the two \LaTeX\
 packages\\ @polytable.sty@ and @lazylist.sty@ are required!
 \end{important}
 %
-Both are included in the |lhs2TeX| distribution (they are not part of
-standard \LaTeX\ distributions, although they are available from
-\CTAN~\cite{polytable,lazylist}), and are usually installed during the
-normal procedure. The @configure@ script will determine whether a
-suitably recent version of @polytable@ is installed on your system,
-and if necessary, install both @polytable.sty@ and @lazylist.sty@ to
-your \TeX\ system. If this is not desired or fails (because the script
-cannot detect your \TeX\ installation properly), the installation of
-these files can be disabled by passing the option
-@--disable-polytable@ to @configure@. In this case, the two files must
-be manually installed to a location where your \TeX\ distribution will
-find them. Assuming that you have a local \TeX\ tree at
-@/usr/local/share/texmf@, this can usually be achieved by placing the
-files in the directory @/usr/local/share/texmf/tex/latex/polytable@
-and subsequently running \input{MkTeXLsrCall}% to update the \TeX\
-filename database.
+Both are available from \CTAN~\cite{polytable,lazylist} and are part of
+\TeX\ Live. If your \TeX\ installation does not have them, install them
+with its package manager.
 
 %%%
 %%%
@@ -533,8 +520,7 @@ been specifically designed to fit the needs that arise while
 formatting Haskell code. (If you are interested in the package
 or think that it might be useful for other purposes, you are
 welcome to look at the documentation for 
-@polytable@~\cite[also distributed with |lhs2TeX| as 
-@polytable.pdf@ in the @polytable@ directory]{polytable}.)
+@polytable@~\cite{polytable}.)
 
 Beyond the advanced alignment options, \textbf{poly} style has
 all the functionality of its ancestor style. If \textbf{poly}
@@ -1843,11 +1829,8 @@ Add the line @%include jfpcompat.fmt@ to the preamble of your document.
 cannot be found, or that the version installed on your system
 is too old.
 \end{problem}
-Did you install @polytable.sty@ (or @lazylist.sty@) 
-in your \TeX\ system manually?
-If you have absolutely no idea how to do this, you may try to
-copy both @polytable.sty@ and @lazylist.sty@ from the
-|lhs2TeX| distribution into your working directory.
+Install or update both packages with the package manager of your
+\TeX\ distribution, or get them from \CTAN~\cite{polytable,lazylist}.
 
 \begin{problem}
 Haskell strings are displayed without double quotes. 
@@ -1937,7 +1920,7 @@ an interaction between @microtype@ and @newtxmath@~\cite{microtype-newtxmath}.
   The Haskell Platform.
   \url{http://hackage.haskell.org/platform/}
 
-\bibitem{platform}
+\bibitem{microtype-newtxmath}
   TeX Exchange: Speed up macros involving `\text` when using `microtype` and `newtxmath`.
   \url{https://tex.stackexchange.com/questions/702854/speed-up-macros-involving-text-when-using-microtype-and-newtxmath}
 

@@ -610,10 +610,6 @@ LIBOBJS
 SEP
 LHS2TEX
 stydir
-MKTEXLSR
-POLYTABLE_INSTALL
-texmf
-KPSEWHICH
 DVIPS
 GV
 XDVI
@@ -683,8 +679,6 @@ SHELL'
 ac_subst_files=''
 ac_user_opts='
 enable_option_checking
-with_texmf
-enable_polytable
 '
       ac_precious_vars='build_alias
 host_alias
@@ -1302,17 +1296,6 @@ if test -n "$ac_init_help"; then
      short | recursive ) echo "Configuration of lhs2tex 1.26:";;
    esac
   cat <<\_ACEOF
-
-Optional Features:
-  --disable-option-checking  ignore unrecognized --enable/--with options
-  --disable-FEATURE       do not include FEATURE (same as --enable-FEATURE=no)
-  --enable-FEATURE[=ARG]  include FEATURE [ARG=yes]
-  --disable-polytable     do not install polytable TeX package
-
-Optional Packages:
-  --with-PACKAGE[=ARG]    use PACKAGE [ARG=yes]
-  --without-PACKAGE       do not use PACKAGE (same as --with-PACKAGE=no)
-  --with-texmf=DIR        path to an existing texmf tree [$TEXMFLOCAL]
 
 Report bugs to the package provider.
 _ACEOF
@@ -2859,229 +2842,6 @@ fi
 
 
 
-# texmf tree
-
-
-# Check whether --with-texmf was given.
-if test ${with_texmf+y}
-then :
-  withval=$with_texmf; case "$withval" in
-    yes|no) texmf= ;;
-    *) texmf="$withval" ;;
-  esac
-fi
-
-# Extract the first word of "kpsewhich", so it can be a program name with args.
-set dummy kpsewhich; ac_word=$2
-{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for $ac_word" >&5
-printf %s "checking for $ac_word... " >&6; }
-if test ${ac_cv_path_KPSEWHICH+y}
-then :
-  printf %s "(cached) " >&6
-else case e in #(
-  e) case $KPSEWHICH in
-  [\\/]* | ?:[\\/]*)
-  ac_cv_path_KPSEWHICH="$KPSEWHICH" # Let the user override the test with a path.
-  ;;
-  *)
-  as_save_IFS=$IFS; IFS=$PATH_SEPARATOR
-for as_dir in $PATH
-do
-  IFS=$as_save_IFS
-  case $as_dir in #(((
-    '') as_dir=./ ;;
-    */) ;;
-    *) as_dir=$as_dir/ ;;
-  esac
-    for ac_exec_ext in '' $ac_executable_extensions; do
-  if as_fn_executable_p "$as_dir$ac_word$ac_exec_ext"; then
-    ac_cv_path_KPSEWHICH="$as_dir$ac_word$ac_exec_ext"
-    printf "%s\n" "$as_me:${as_lineno-$LINENO}: found $as_dir$ac_word$ac_exec_ext" >&5
-    break 2
-  fi
-done
-  done
-IFS=$as_save_IFS
-
-  ;;
-esac ;;
-esac
-fi
-KPSEWHICH=$ac_cv_path_KPSEWHICH
-if test -n "$KPSEWHICH"; then
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $KPSEWHICH" >&5
-printf "%s\n" "$KPSEWHICH" >&6; }
-else
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
-printf "%s\n" "no" >&6; }
-fi
-
-
-if test -z "$texmf"; then
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for a texmf tree" >&5
-printf %s "checking for a texmf tree... " >&6; }
-  # If user did not specify something, try it ourselves
-  if test ${ac_cv_texmf_tree+y}
-then :
-  printf %s "(cached) " >&6
-else case e in #(
-  e)
-  if test -x "$KPSEWHICH"; then
-    ac_cv_texmf_tree=`$KPSEWHICH --expand-var='$TEXMFLOCAL'`
-    if test -z "$ac_cv_texmf_tree"; then
-      ac_cv_texmf_tree=`$KPSEWHICH --expand-var='$TEXMFMAIN'`
-    fi
-  fi
-  if test -z "$ac_cv_texmf_tree"; then
-    # try some common paths
-    for i in /usr/share/texmf /usr/local/share/texmf; do
-      if test -d $$i; then
-        ac_cv_texmf_tree=$$i
-        break
-      fi
-    done
-  fi
-   ;;
-esac
-fi
-
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $ac_cv_texmf_tree" >&5
-printf "%s\n" "$ac_cv_texmf_tree" >&6; }
-  texmf="$ac_cv_texmf_tree"
-else
-  ac_cv_texmf_tree="$texmf"
-fi
-if test -n "$texmf"; then
-
-printf "%s\n" "#define TEXMFTOP \"$texmf\"" >>confdefs.h
-
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for texmf.cnf" >&5
-printf %s "checking for texmf.cnf... " >&6; }
-  if test -x "$KPSEWHICH"; then
-    texmfcnf="`$KPSEWHICH --format=web2c texmf.cnf`"
-  fi
-  if test -z "$texmfcnf"; then
-    texmfcnf="$texmf/web2c/texmf.cnf"
-  fi
-  if test -f "$texmfcnf"; then
-    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: yes" >&5
-printf "%s\n" "yes" >&6; }
-
-printf "%s\n" "#define TEXMF_IS_WEB2C 1" >>confdefs.h
-
-    texmf_is_web2c=yes
-  else
-    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
-printf "%s\n" "no" >&6; }
-    texmf_is_web2c=no
-  fi
-fi
-
-
-# Check whether --enable-polytable was given.
-if test ${enable_polytable+y}
-then :
-  enableval=$enable_polytable; POLYTABLE_INSTALL=$enableval
-else case e in #(
-  e) POLYTABLE_INSTALL=yes ;;
-esac
-fi
-
-if test "z$POLYTABLE_INSTALL" = "zyes"; then
-
-{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for the polytable package" >&5
-printf %s "checking for the polytable package... " >&6; }
-if test -x "$KPSEWHICH"; then
-  POLYTABLE="`$KPSEWHICH polytable.sty`"
-fi
-if test -f "$POLYTABLE"; then
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $POLYTABLE" >&5
-printf "%s\n" "$POLYTABLE" >&6; }
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for version of polytable" >&5
-printf %s "checking for version of polytable... " >&6; }
-  POLYTABLE_VERSION=`$GREP " v.* .polytable. package" $POLYTABLE | $SED -e "s/^.*v\(.*\) .polytable. package.*$/\1/"`
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $POLYTABLE_VERSION" >&5
-printf "%s\n" "$POLYTABLE_VERSION" >&6; }
-else
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
-printf "%s\n" "no" >&6; }
-fi
-
-  # does polytable need to be installed?
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking whether polytable needs to be installed" >&5
-printf %s "checking whether polytable needs to be installed... " >&6; }
-  POLYTABLE_INSTALL=no
-  if test -n $POLYTABLE; then
-    if ( IFS=".";
-      a="$POLYTABLE_VERSION";  b="0.8.2";
-      while test -n "$a$b"
-      do
-              set -- $a;  h1="$1";  shift 2>/dev/null;  a="$*"
-              set -- $b;  h2="$1";  shift 2>/dev/null;  b="$*"
-              test -n "$h1" || h1=0;  test -n "$h2" || h2=0
-              test ${h1} -eq ${h2} || break
-      done
-      test ${h1} -lt ${h2}
-    )
-then
-  POLYTABLE_INSTALL=yes
-
-fi
-
-  else
-    POLYTABLE_INSTALL=yes
-  fi
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $POLYTABLE_INSTALL" >&5
-printf "%s\n" "$POLYTABLE_INSTALL" >&6; }
-fi
-
-# Extract the first word of "mktexlsr", so it can be a program name with args.
-set dummy mktexlsr; ac_word=$2
-{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for $ac_word" >&5
-printf %s "checking for $ac_word... " >&6; }
-if test ${ac_cv_path_MKTEXLSR+y}
-then :
-  printf %s "(cached) " >&6
-else case e in #(
-  e) case $MKTEXLSR in
-  [\\/]* | ?:[\\/]*)
-  ac_cv_path_MKTEXLSR="$MKTEXLSR" # Let the user override the test with a path.
-  ;;
-  *)
-  as_save_IFS=$IFS; IFS=$PATH_SEPARATOR
-for as_dir in $PATH
-do
-  IFS=$as_save_IFS
-  case $as_dir in #(((
-    '') as_dir=./ ;;
-    */) ;;
-    *) as_dir=$as_dir/ ;;
-  esac
-    for ac_exec_ext in '' $ac_executable_extensions; do
-  if as_fn_executable_p "$as_dir$ac_word$ac_exec_ext"; then
-    ac_cv_path_MKTEXLSR="$as_dir$ac_word$ac_exec_ext"
-    printf "%s\n" "$as_me:${as_lineno-$LINENO}: found $as_dir$ac_word$ac_exec_ext" >&5
-    break 2
-  fi
-done
-  done
-IFS=$as_save_IFS
-
-  ;;
-esac ;;
-esac
-fi
-MKTEXLSR=$ac_cv_path_MKTEXLSR
-if test -n "$MKTEXLSR"; then
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $MKTEXLSR" >&5
-printf "%s\n" "$MKTEXLSR" >&6; }
-else
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
-printf "%s\n" "no" >&6; }
-fi
-
-
-
 # docdir and expansion
 docdir="$datadir/doc/$PACKAGE_TARNAME-$PACKAGE_VERSION"
 
@@ -3096,7 +2856,7 @@ LHS2TEX="../lhs2TeX"
 SEP=":"
 
 
-ac_config_files="$ac_config_files config.mk src/Version.lhs lhs2TeX.1 doc/InteractiveHugs.lhs doc/InteractivePre.lhs"
+ac_config_files="$ac_config_files config.mk lhs2TeX.1 doc/InteractiveHugs.lhs doc/InteractivePre.lhs"
 
 cat >confcache <<\_ACEOF
 # This file is a shell script that caches the results of configure
@@ -3801,7 +3561,6 @@ for ac_config_target in $ac_config_targets
 do
   case $ac_config_target in
     "config.mk") CONFIG_FILES="$CONFIG_FILES config.mk" ;;
-    "src/Version.lhs") CONFIG_FILES="$CONFIG_FILES src/Version.lhs" ;;
     "lhs2TeX.1") CONFIG_FILES="$CONFIG_FILES lhs2TeX.1" ;;
     "doc/InteractiveHugs.lhs") CONFIG_FILES="$CONFIG_FILES doc/InteractiveHugs.lhs" ;;
     "doc/InteractivePre.lhs") CONFIG_FILES="$CONFIG_FILES doc/InteractivePre.lhs" ;;

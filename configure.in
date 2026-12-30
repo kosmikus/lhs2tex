@@ -44,28 +44,6 @@ AC_PATH_PROG(XDVI,xdvi)
 AC_PATH_PROG(GV,gv)
 AC_PATH_PROG(DVIPS,dvips)
 
-# texmf tree
-AC_CHECK_TEXMF
-AC_ARG_ENABLE(polytable,
-[  --disable-polytable     do not install polytable TeX package],
-[POLYTABLE_INSTALL=$enableval],
-[POLYTABLE_INSTALL=yes])
-if test "z$POLYTABLE_INSTALL" = "zyes"; then
-  AC_CHECK_POLYTABLE
-  # does polytable need to be installed?
-  AC_MSG_CHECKING([whether polytable needs to be installed])
-  POLYTABLE_INSTALL=no
-  if test -n $POLYTABLE; then
-    FPTOOLS_PROG_CHECK_VERSION([$POLYTABLE_VERSION],-lt,[0.8.2],
-      [POLYTABLE_INSTALL=yes])
-  else
-    POLYTABLE_INSTALL=yes
-  fi
-  AC_MSG_RESULT($POLYTABLE_INSTALL)
-fi
-AC_SUBST(POLYTABLE_INSTALL)
-AC_PATH_PROG(MKTEXLSR,mktexlsr)
-
 # docdir and expansion
 docdir="$datadir/doc/$PACKAGE_TARNAME-$PACKAGE_VERSION"
 AC_SUBST(docdir)
@@ -80,7 +58,7 @@ AC_SUBST(LHS2TEX)
 SEP=":"
 AC_SUBST(SEP)
 
-AC_CONFIG_FILES(config.mk src/Version.lhs lhs2TeX.1 doc/InteractiveHugs.lhs doc/InteractivePre.lhs)
+AC_CONFIG_FILES(config.mk lhs2TeX.1 doc/InteractiveHugs.lhs doc/InteractivePre.lhs)
 AC_OUTPUT
 
 echo "Configuration succesfully completed."
