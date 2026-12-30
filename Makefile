@@ -160,25 +160,12 @@ install : bin doc
 	$(INSTALL) -m 644 doc/Guide2.pdf $(DESTDIR)$(docdir)
 	$(MKINSTDIR) $(DESTDIR)$(mandir)/man1
 	$(INSTALL) -m 644 lhs2TeX.1 $(DESTDIR)$(mandir)/man1
-ifeq ($(INSTALL_POLYTABLE),yes)
-# install polytable package
-	$(MKINSTDIR) $(DESTDIR)$(polydir)
-	$(INSTALL) -m 644 polytable/*.sty $(DESTDIR)$(polydir)
-endif
-	# $(MKINSTDIR) $(DESTDIR)$(texdir)
-	# $(INSTALL) -m 644 Library/*.sty $(DESTDIR)$(texdir)
-ifndef DESTDIR
-	$(MKTEXLSR)
-else
-	echo "Please update the TeX filename database."
-endif
 
 srcdist : INSTALL doc
 	if test -d $(DISTDIR); then $(RM) -rf $(DISTDIR); fi
 	$(MKINSTDIR) $(DISTDIR)
 	$(MKINSTDIR) $(DISTDIR)/src
 	$(MKINSTDIR) $(DISTDIR)/doc
-	$(MKINSTDIR) $(DISTDIR)/polytable
 	$(MKINSTDIR) $(DISTDIR)/Testsuite
 	$(MKINSTDIR) $(DISTDIR)/Examples
 	$(MKINSTDIR) $(DISTDIR)/Library
@@ -195,7 +182,6 @@ srcdist : INSTALL doc
 		> $(DISTDIR)/INSTALL
 	chmod 644 $(DISTDIR)/INSTALL
 	cd doc; $(MAKE) srcdist
-	$(INSTALL) -m 644 polytable/*.{sty,pdf} $(DISTDIR)/polytable
 	$(INSTALL) -m 644 Testsuite/*.{lhs,snip} Testsuite/Makefile $(DISTDIR)/Testsuite
 	$(INSTALL) -m 644 Examples/*.lhs $(DISTDIR)/Examples
 	$(INSTALL) -m 755 Examples/lhs2TeXpre $(DISTDIR)/Examples
@@ -209,7 +195,6 @@ bindist: lhs2TeX lhs2TeX.fmt lhs2TeX.sty doc
 	if test -d $(DISTDIR); then $(RM) -rf $(DISTDIR); fi
 	$(MKINSTDIR) $(DISTDIR)
 	$(MKINSTDIR) $(DISTDIR)/doc
-	$(MKINSTDIR) $(DISTDIR)/polytable
 	$(MKINSTDIR) $(DISTDIR)/Testsuite
 	$(MKINSTDIR) $(DISTDIR)/Examples
 	$(MKINSTDIR) $(DISTDIR)/Library
@@ -225,7 +210,6 @@ bindist: lhs2TeX lhs2TeX.fmt lhs2TeX.sty doc
 		> $(DISTDIR)/INSTALL
 	chmod 644 $(DISTDIR)/INSTALL
 	cd doc; $(MAKE) srcdist
-	$(INSTALL) -m 644 polytable/*.{sty,pdf} $(DISTDIR)/polytable
 	$(INSTALL) -m 644 Testsuite/*.{lhs,snip} Testsuite/Makefile $(DISTDIR)/Testsuite
 	$(INSTALL) -m 644 Examples/*.lhs $(DISTDIR)/Examples
 	$(INSTALL) -m 755 Examples/lhs2TeXpre $(DISTDIR)/Examples

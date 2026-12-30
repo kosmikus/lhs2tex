@@ -3,6 +3,8 @@
 - Use build-type `Simple` instead of `Custom`. The package no longer limits the
   version of the Cabal library, and Cabal no longer rebuilds the guide but
   installs the pre-built one. The man page is only installed by `make install`.
+- Stop distributing polytable.sty and lazylist.sty. Both are available from
+  CTAN and part of TeX Live.
 - The environment variable `lhs2tex_datadir` overrides the directory in which
   lhs2TeX looks for its library files.
 

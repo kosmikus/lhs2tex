@@ -40,8 +40,6 @@ extra-source-files:     AUTHORS
                         doc/lhs2TeXpre
                         Examples/*.lhs
                         Examples/lhs2TeXpre
-                        polytable/*.sty
-                        polytable/*.pdf
                         Testsuite/*.snip
                         Testsuite/*.lhs
                         Testsuite/Makefile
