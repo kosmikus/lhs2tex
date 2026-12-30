@@ -19,8 +19,6 @@
 *.tar.gz
 .setup-*-config
 /lhs2TeX.1
-/lhs2TeX.fmt
-/lhs2TeX.sty
 /lhs2TeX
 /Lhs2TeX
 /dist

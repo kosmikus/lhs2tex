@@ -101,6 +101,8 @@ endif
 	./lhs2TeX --verb -ilhs2TeX.fmt $< > $@
 
 
+# These two are under version control, because Cabal cannot generate them:
+# commit them along with changes to the .lit files
 lhs2TeX.sty: lhs2TeX.sty.lit lhs2TeX
 	./lhs2TeX --code lhs2TeX.sty.lit > lhs2TeX.sty
 lhs2TeX.fmt: lhs2TeX.fmt.lit lhs2TeX
@@ -171,6 +173,7 @@ srcdist : INSTALL doc
 	$(INSTALL) -m 644 $(psources) src/Version.lhs.in $(DISTDIR)/src
 	$(INSTALL) -m 644 $(snipssrc) $(DISTDIR)
 	$(INSTALL) -m 644 Setup.hs lhs2tex.cabal $(DISTDIR)
+	$(INSTALL) -m 644 lhs2TeX.fmt lhs2TeX.sty $(DISTDIR)
 	$(INSTALL) -m 644 lhs2TeX.fmt.lit lhs2TeX.sty.lit $(DISTDIR)
 	$(INSTALL) -m 644 Makefile common.mk config.mk.in $(DISTDIR)
 	$(INSTALL) -m 644 lhs2TeX.1.in $(DISTDIR)
@@ -236,7 +239,6 @@ clean :
 #	clean
 	$(RM) -f lhs2TeX $(sections) $(snips) $(objects) *.hi *.dvi *.ps
 	-$(RM) -f *.d *.dd *.ld *.ldd
-	$(RM) -f lhs2TeX.sty lhs2TeX.fmt
 	$(RM) -f Lhs2TeX.tex lhs2TeX.sty.tex lhs2TeX.fmt.tex Makefile.tex 
 	cd doc; $(MAKE) clean
 
